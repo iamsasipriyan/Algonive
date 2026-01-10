@@ -1,0 +1,335 @@
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #eef1f6;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px;
+}
+
+/* LOGO */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 40px;
+}
+
+.logo-dot {
+  color: #4f46e5;
+  font-size: 26px;
+}
+
+.logo-text {
+  color: #111827;
+}
+
+/* MENU */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item {
+  border: none;
+  background: transparent;
+  padding: 12px 16px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.25s ease;
+}
+
+.menu-item:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.menu-item.active {
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+/* UPGRADE */
+.upgrade-card {
+  margin-top: auto;
+  /* background: #f8fafc; */
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+}
+
+.upgrade-card h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.upgrade-card p {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 8px 0 14px;
+}
+
+.upgrade-btn {
+  background: #bfdbfe;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #1e3a8a;
+}
+
+/* FOOTER */
+.sidebar-footer {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-link {
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 13px;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.footer-link.logout {
+  color: #dc2626;
+}
+/* ======================================================
+   CHARTS & ANALYTICS (APPENDED – SAFE TO ADD)
+====================================================== */
+
+/* Charts Section Wrapper */
+.charts-section {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: 2.2fr 1.3fr;
+  gap: 24px;
+}
+
+/* Shared Chart Card */
+.chart-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 20px;
+  padding: 24px 26px;
+  box-shadow: 0 25px 55px rgba(15, 23, 42, 0.12);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.chart-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.chart-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 80px rgba(15, 23, 42, 0.18);
+}
+
+.chart-card:hover::after {
+  opacity: 1;
+}
+
+/* Chart Titles */
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.chart-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.chart-header span {
+  font-size: 13px;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* Chart Canvas Container */
+.chart-body {
+  height: 260px;
+  position: relative;
+}
+
+/* ======================================================
+   WEEKLY PRODUCTIVITY GRAPH
+====================================================== */
+
+.weekly-graph {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(248, 250, 252, 0.95)
+  );
+}
+
+.weekly-graph .chart-body {
+  height: 240px;
+}
+
+/* Productivity Summary */
+.week-summary {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.week-stat {
+  flex: 1;
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.week-stat:hover {
+  transform: translateY(-4px);
+}
+
+.week-stat h4 {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.week-stat p {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Accent Colors */
+.week-stat.done p {
+  color: #22c55e;
+}
+.week-stat.pending p {
+  color: #f59e0b;
+}
+.week-stat.overdue p {
+  color: #ef4444;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1100px) {
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-body {
+    height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chart-card {
+    padding: 20px;
+  }
+
+  .week-summary {
+    flex-direction: column;
+  }
+}
+
+/* ======================================================
+   SIDEBAR FOOTER – PROFESSIONAL STYLE (APPEND ONLY)
+====================================================== */
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #eef1f6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Footer Buttons */
+.sidebar-footer .footer-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 12px;
+  color: #475569;
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+/* Hover Effect */
+.sidebar-footer .footer-link:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  transform: translateX(3px);
+}
+
+/* Help Info */
+.sidebar-footer .footer-link:first-child {
+  color: #64748b;
+}
+
+/* Logout Button */
+.sidebar-footer .footer-link.logout {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.sidebar-footer .footer-link.logout:hover {
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}
+
+/* Icon alignment consistency */
+.sidebar-footer .footer-link span,
+.sidebar-footer .footer-link svg {
+  font-size: 16px;
+}
+
+/* Mobile Friendly */
+@media (max-height: 700px) {
+  .sidebar-footer {
+    padding-bottom: 12px;
+  }
+}
+.logo-dot {
+  width: 36px;      /* reduce size */
+  height: 36px;
+  object-fit: contain;
+  display: block;
+}

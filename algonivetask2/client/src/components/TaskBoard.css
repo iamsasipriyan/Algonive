@@ -1,0 +1,288 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f5f7fb;
+  color: #0f172a;
+}
+
+/* ================= LAYOUT ================= */
+.taskboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+/* ================= MAIN ================= */
+.main-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+  padding: 32px 40px 80px;
+}
+
+/* ================= TOP BAR ================= */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin-bottom: 28px; */
+}
+
+.topbar h1 {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.workspace-btn {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ================= TASK INPUT ================= */
+.task-input {
+  background: #fff;
+  border-radius: 22px;
+  padding: 26px;
+  display: grid;
+  grid-template-columns: 2.5fr 2fr 1fr auto;
+  gap: 16px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+  margin-bottom: 32px;
+}
+
+.task-input input,
+.task-input textarea,
+.task-input select {
+  border: none;
+  background: #f1f5f9;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 15px;
+  outline: none;
+}
+
+.task-input textarea {
+  resize: none;
+}
+
+.task-input button {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ================= TASK GRID ================= */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+/* ================= TASK CARD ================= */
+.task-card {
+  background: white;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 50px rgba(15, 23, 42, 0.12);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.task-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.task-actions button {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* ================= TASK BODY ================= */
+.task-desc {
+  margin: 14px 0 18px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ================= TAGS ================= */
+.tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.medium {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.low {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.pending {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+/* ================= TEAM MODAL ================= */
+.team-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.team-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  width: 420px;
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.25);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 24px;
+  }
+
+  .task-input {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= STATUS DROPDOWN ================= */
+.status-select {
+  border: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  background: #f1f5f9;
+}
+
+/* Status Colors */
+.status-select.pending {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.status-select.working {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status-select.completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Remove ugly native arrow on some browsers */
+.status-select {
+  appearance: none;
+}
+/* ================= TAGS LAYOUT FIX ================= */
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Push status dropdown to right */
+.tags .status-select {
+  margin-left: auto;
+}
+
+/* Slightly tighter look */
+.status-select {
+  /* min-width: 110px; */
+  text-align: center;
+}
+
+/* Optional: smoother interaction */
+.status-select:hover {
+  filter: brightness(0.97);
+}
+
+
+/* ================= DEADLINE ================= */
+.deadline {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+/* Overdue visual alert */
+.task-card.overdue {
+  border-left: 5px solid #ef4444;
+  background: linear-gradient(
+    135deg,
+    #ffffff,
+    #fff1f2
+  );
+}
+
+/* Optional pulse effect (subtle) */
+.task-card.overdue .deadline {
+  color: #dc2626;
+}
