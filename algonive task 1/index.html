@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1>Task Manager</h1>
+  <div class="header-actions">
+    <button onclick="toggleTheme()">🌙</button>
+    <button onclick="toggleCalendar()">📅</button>
+    <button class="btn primary" onclick="openModal()">+ Add Task</button>
+  </div>
+</header>
+
+<main class="container">
+    <div class="controls">
+
+  <input type="text" id="searchInput" placeholder="Search tasks...">
+
+  <div class="filters">
+    <button onclick="setFilter('all')" class="active">All</button>
+    <button onclick="setFilter('active')">Active</button>
+    <button onclick="setFilter('completed')">Completed</button>
+    <button onclick="setFilter('overdue')">Overdue</button>
+  </div>
+</div>
+<div class="main-layout">
+  <div id="taskList" class="task-list"></div>
+
+  <section id="calendarSection" class="calendar hidden">
+    <h2>Calendar View</h2>
+    <div id="calendarGrid"></div>
+  </section>
+</div>
+
+
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="taskModal">
+  <div class="modal-content">
+    <h2 id="modalTitle">Add Task</h2>
+
+    <input id="taskTitle" placeholder="Task title">
+    <textarea id="taskDesc" placeholder="Description"></textarea>
+
+    <div class="row">
+      <input type="date" id="taskDate">
+      <select id="taskPriority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+    </div>
+
+    <label class="reminder">
+      <input type="checkbox" id="taskReminder"> Enable reminder (1h before)
+    </label>
+
+    <div class="modal-actions">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="btn primary" onclick="saveTask()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

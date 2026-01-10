@@ -1,0 +1,340 @@
+/* =====================
+   THEME VARIABLES
+===================== */
+:root {
+  --primary: #5b5ce2;
+  --primary-dark: #4a4bd6;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow: 0 12px 30px rgba(0,0,0,0.08);
+  --radius: 14px;
+}
+
+body.dark {
+  --bg: #0b1220;
+  --surface: #1a2233;
+  --text: #e5e7eb;
+  --muted: #9aa4b2;
+  --border: #2b3448;
+  --shadow: 0 20px 40px rgba(0,0,0,0.45);
+}
+
+/* =====================
+   GLOBAL RESET
+===================== */
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =====================
+   HEADER (CLEAN)
+===================== */
+.header {
+  background: linear-gradient(135deg, #5b5ce2, #6d6ef5);
+  padding: 2.5rem 1rem 3rem;
+  text-align: center;
+  color: white;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.header-actions {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.header-actions button {
+  background: rgba(255,255,255,0.18);
+  color: white;
+  border: none;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.header-actions .primary {
+  background: white;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* =====================
+   MAIN WRAPPER (FIX)
+===================== */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+/* =====================
+   CONTROLS SURFACE
+===================== */
+.controls {
+  background: var(--surface);
+  padding: 1.2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: -2.5rem;
+}
+
+#searchInput {
+  width: 100%;
+  max-width: 280px;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  outline: none;
+}
+
+/* =====================
+   FILTER PILLS
+===================== */
+.filters {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filters button {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: #eef0f6;
+  font-size: 0.85rem;
+}
+
+body.dark .filters button {
+  background: #2a3448;
+  color: var(--text);
+}
+
+.filters .active {
+  background: var(--primary);
+  color: white;
+}
+
+/* =====================
+   TASK LIST
+===================== */
+.task-list {
+  margin-top: 1.8rem;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.task-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.task-card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.task-card p {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.task-card small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.task-card.completed {
+  opacity: 0.6;
+}
+
+.task-card.completed h3 {
+  text-decoration: line-through;
+}
+
+/* =====================
+   PRIORITY BADGES
+===================== */
+.badge {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.Low { background: #dcfce7; color: #166534; }
+.Medium { background: #fef3c7; color: #92400e; }
+.High { background: #fee2e2; color: #b91c1c; }
+
+/* =====================
+   ACTION ICONS
+===================== */
+.actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.actions button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+/* =====================
+   CALENDAR
+===================== */
+.calendar {
+  margin-top: 3rem;
+}
+
+.calendar h2 {
+  margin-bottom: 1rem;
+}
+
+#calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.7rem;
+}
+
+.day {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 0.6rem;
+  box-shadow: var(--shadow);
+  font-size: 0.75rem;
+}
+
+/* =====================
+   MODAL
+===================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--surface);
+  width: 90%;
+  max-width: 420px;
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* =====================
+   BUTTONS
+===================== */
+.btn {
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: white;
+}
+
+/* =====================
+   UTIL
+===================== */
+.hidden {
+  display: none;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 640px) {
+  .task-card {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  #calendarGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* =====================
+   MAIN SPLIT LAYOUT
+===================== */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 1.8rem;
+}
+
+/* When calendar is visible */
+.main-layout.show-calendar {
+  grid-template-columns: 1.6fr 1fr;
+}
+
+/* Calendar as right-side panel */
+.calendar {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+  height: fit-content;
+}
+
+/* Smooth appearance */
+.calendar {
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.calendar.hidden {
+  display: none;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 900px) {
+  .main-layout.show-calendar {
+    grid-template-columns: 1fr;
+  }
+}
